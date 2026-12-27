@@ -7,7 +7,7 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/rules.test.js test/server.test.js",
+    "test": "node --test test/rules.test.js test/money.test.js test/server.test.js",
     "simulate": "node test/simulate.js"
   }
 }

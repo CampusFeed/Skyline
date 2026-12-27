@@ -35,7 +35,7 @@ After changing prices, run `npm run simulate` to see how often each career wins.
 
 ## Tests
 
-`npm test` checks the rules, the server, and 800 full games between computer players.
+`npm test` checks the rules, the server, and 800 full games between computer players. It also works out every price and payment a second time, separately from the game, and compares the two after every move.
 
 ## Choices made where the rules were open
 
