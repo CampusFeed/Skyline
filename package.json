@@ -1,0 +1,13 @@
+{
+  "name": "skyline",
+  "version": "0.1.0",
+  "description": "Skyline: a local multiplayer city-building and stock game. Board on the computer, players on their phones.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/rules.test.js test/server.test.js",
+    "simulate": "node test/simulate.js"
+  }
+}

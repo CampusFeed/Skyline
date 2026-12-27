@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skyline board</title>
+<link rel="stylesheet" href="/common.css"><link rel="stylesheet" href="/board.css">
+</head>
+<body>
+<div id="lobby" class="lobby" hidden></div>
+<div id="game" class="game" hidden>
+  <header id="top"></header>
+  <main><svg id="city" viewBox="0 0 860 560" role="img" aria-label="The city board"></svg><div id="banner" aria-live="polite"></div></main>
+  <aside><section id="market"></section><section id="players"></section><section id="log" aria-label="What just happened"></section></aside>
+  <footer id="sectors"></footer>
+</div>
+<div id="end" class="end" hidden></div>
+<p id="offline" class="offline" hidden>Lost the connection. Trying again…</p>
+<script type="module" src="/board.js"></script>
+</body>
+</html>
