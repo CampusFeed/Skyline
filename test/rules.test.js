@@ -178,6 +178,14 @@ test('Tax you cannot pay: Realtor first, then bids, and no one goes below zero',
   assert.notEqual(a.tiles[id].owner, 0);
   assert.ok(a.cash.every((c) => c >= 0));
 });
+test('a bill with no floors to sell: land, then shares, then forgiven', () => {
+  const s = game(undefined, 20); const id = tile(s, 2, 1); s.tiles[id].owner = 0; s.shares[0][1] = 2; s.lastPay = [40, 0, 0, 0, 0, 0]; s.cash[0] = 1;
+  const a = endRound(s, { k: 'tax' }), supply = s.supply[1];
+  assert.equal(a.cash[0] - (a.cur === 0 ? a.lastPay[0] : 0), 0);
+  assert.equal(a.tiles[id].owner, null); assert.equal(a.shares[0][1], 0); assert.equal(a.supply[1], supply + 2);
+  s.cash[0] = 17; const b = act(endRound(s, { k: 'tax' }), 0, { t: 'tax', halve: false }); // land covers 2 of the last 3, then one share pays 1
+  assert.equal(b.cash[0] - (b.cur === 0 ? b.lastPay[0] : 0), 0); assert.equal(b.shares[0][1], 1);
+});
 test('Hard Times: every choice', () => {
   const s = game(); const id = tile(s, 2, 1); fill(s, id, [1, 1, 1, 0], [1, 1, 1, 0]);
   s.tiles[id].floors[0].biz = { owner: 0, licensed: true }; s.shares[0][1] = 2; s.lastPay = [9, 5, 1, 1, 1, 1];

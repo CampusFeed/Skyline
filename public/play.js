@@ -256,7 +256,7 @@ function chosen() {
     const o = G.bills?.open.find((x) => x.tile === sheet.id && x.floor === sheet.h); if (!o) return null;
     const b = sheet.lic ? o.licensed : o.plain;
     return `<h2>Open a business?</h2><p>${TYPES[G.tiles[sheet.id].floors[sheet.h].type]}, floor ${sheet.h + 1} in ${SECTORS[G.tiles[sheet.id].sector]}.</p>
-      <label class="sw">Buy a license<br><small class="soft" style="font-weight:400">Without one, you pay ${money(C.unlicensedTax)} every round</small><input type="checkbox" data-a="lic" ${sheet.lic ? 'checked' : ''}></label>
+      <label class="sw"><span>Buy a license<br><small class="soft" style="font-weight:400">Without one, you pay ${money(C.unlicensedTax)} every round</small></span><input type="checkbox" data-a="lic" ${sheet.lic ? 'checked' : ''}></label>
       ${billRows(b)}${b.why ? `<p style="color:var(--warn);margin-top:10px">${esc(b.why)}</p>` : ''}${two(cancel, `<button class="go" data-a="doOpen" ${b.why || w ? 'disabled' : ''}>Pay ${money(b.cost)}</button>`)}`;
   }
   if (sheet.k === 'stock') return `<h2>Stock</h2><p>Every 2 shares pay $1K a turn. You sell at ${G.career[S.you] === 2 ? 'full' : 'half'} value.</p><div class="list">${(G.bills?.stock || []).map((k) => {

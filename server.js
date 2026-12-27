@@ -17,6 +17,7 @@ const BOT_NAMES = ['Ada', 'Basil', 'Cleo', 'Dex', 'Etta', 'Finn'];
 
 // room: seats [{name, color, token, bot: null|'easy'|'normal', takenOver}], game: rules state or null
 let room = load() || freshRoom();
+room.askKey = null; // after a restart, questions get their full time again
 const streams = new Set(); // {res, token|null}
 let timer = null;
 
@@ -79,7 +80,7 @@ function schedule() {
     : g.phase === 'audit' ? C.timers.audit : g.phase === 'bid' ? C.timers.bid : g.phase === 'tax' ? C.timers.tax : 0;
   const askKey = limit ? `${g.phase}:${g.round}:${g.turn}:${g.offers}:${g.phase === 'hardOffer' ? g.ask.buyers.length + ':' + g.ask.refused.length : ''}${g.phase === 'bid' ? g.ask.p + ':' + g.ask.tile + ':' + g.ask.floor + g.ask.stage : ''}` : null;
   if (limit) {
-    if (room.askKey !== askKey) room.askEnds = Date.now() + limit * 1000;
+    if (room.askKey !== askKey) room.askEnds = Date.now() + limit * 1000 * (+process.env.SKYLINE_TIMER || 1);
     room.deadline = room.askEnds;
   }
   room.askKey = askKey;
@@ -110,7 +111,13 @@ function fallback(p) {
   try { room.game = act(room.game, p, defaultMove(p)); return true; } catch (e) { console.error('Could not move on:', e); return false; }
 }
 function timeUp() {
-  for (const p of waiting(room.game)) { if (room.game && waiting(room.game).includes(p)) fallback(p); }
+  // Answer only for the question that ran out of time, never for whatever comes next.
+  const { phase, round, turn } = room.game;
+  for (const p of waiting(room.game)) {
+    const g = room.game;
+    if (g.phase !== phase || g.round !== round || g.turn !== turn || !waiting(g).includes(p)) break;
+    fallback(p);
+  }
   changed();
 }
 
@@ -137,6 +144,7 @@ const api = {
     const i = seatOf(b.token);
     if (i < 0) throw new Problem('Join the game first.');
     if (!room.game) throw new Problem('The game has not started.');
+    if (room.seats[i].bot) throw new Problem('The computer is playing for you. Ask the host to give your seat back.');
     if (b.action?.t !== 'refuse' && b.version !== room.version) throw new Problem('The game just changed. Check the screen and try again.');
     room.game = act(room.game, i, b.action);
     changed();
